@@ -1,0 +1,2 @@
+
+This guide will help you set up your Mac to run a Python script (setuuid.py) that regenerates the UUID of 4D Client application executables. The script updates the UUID in Mach-O files (macOS executables), which is useful for distinguishing different builds of your 4D Client applications. Follow these steps to install the required tools, configure your environment, and run the script.
