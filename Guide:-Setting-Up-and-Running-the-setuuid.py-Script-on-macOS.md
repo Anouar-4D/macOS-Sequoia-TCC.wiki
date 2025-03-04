@@ -181,6 +181,7 @@ You’ll see something like:
     Architecture 1 (ARM64) : old UUID = old-uuid-here new UUID = new-uuid-here
 
 This confirms the UUID was updated for each architecture in your universal binary.
+if the UUID of  merged 4D client/standlone app was changed after build you should re-codesign the built app afterwards .
 
 # Troubleshooting
 
