@@ -1,2 +1,86 @@
 
 This guide will help you set up your Mac to run a Python script (setuuid.py) that regenerates the UUID of 4D Client application executables. The script updates the UUID in Mach-O files (macOS executables), which is useful for distinguishing different builds of your 4D Client applications. Follow these steps to install the required tools, configure your environment, and run the script.
+
+# Prerequisites
+* A Mac computer running macOS (any recent version, e.g., macOS 12 Monterey or later).
+* An internet connection for downloading tools and dependencies.
+* A 4D application executable (e.g., inside an .app bundle like YourApp.app/Contents/MacOS/YourApp).
+* Basic familiarity with the Terminal app (found in Applications > Utilities > Terminal).
+
+# Step 1: Install Homebrew (Package Manager)
+Homebrew is a package manager for macOS that simplifies installing software like Python. If it’s already installed, we’ll update it.
+
+### Open Terminal:
+Launch the Terminal app.
+### Check for Homebrew:
+Run:
+brew --version
+
+If you see a version (e.g., Homebrew 4.4.23), skip to Step 2 If not, proceed.
+### Install Homebrew:
+Run:
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+Follow the prompts (press RETURN when asked, enter your password if requested).
+After installation, Homebrew will suggest commands to add it to your PATH. Run them:
+
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zshrc
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+Note: If you use a different shell (e.g., Bash), replace .zshrc with .bash_profile.
+
+### Update Homebrew:
+Ensure Homebrew is up-to-date:
+
+Run: brew update
+
+# Step 2: Install Python
+
+We’ll use Homebrew to install the latest stable Python version, ensuring compatibility with the script.
+### Check for Python:
+Run:
+
+/opt/homebrew/bin/python3 --version
+
+If it shows a version (e.g., Python 3.13.2), skip to next Step . If not, proceed.
+
+### Install Python:
+
+Run:
+
+brew install python
+
+This installs Python 3 (e.g., 3.13.2 as of March 2025) to /opt/homebrew/bin/python3.
+### Verify Python:
+Run:
+
+/opt/homebrew/bin/python3 --version
+
+Confirm it’s installed (e.g., Python 3.13.2)
+
+# Step 3: Set Up a Virtual Environment
+
+To avoid conflicts with other Python projects, we’ll create a virtual environment for the script’s dependencies.
+
+### Create a Virtual Environment:
+
+Choose a directory for your virtual environment (e.g., ~/myenv). Run:
+
+/opt/homebrew/bin/python3 -m venv ~/myenv
+
+This creates a folder named myenv in your home directory (/Users/yourusername/myenv). You can name it anything (e.g., 4dtools), unlike my specific vomaha.
+Activate the Virtual Environment:
+Run:
+bash
+
+Collapse
+
+Wrap
+
+Copy
+source ~/myenv/bin/activate
+Your Terminal prompt should change (e.g., (myenv) %), indicating the virtual environment is active.
+
+
+
