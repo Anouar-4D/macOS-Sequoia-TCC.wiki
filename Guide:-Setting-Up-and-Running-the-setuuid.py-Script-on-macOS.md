@@ -72,7 +72,7 @@ Choose a directory for your virtual environment (e.g., ~/myenv). Run:
 
     /opt/homebrew/bin/python3 -m venv ~/myenv
 
-This creates a folder named myenv in your home directory (/Users/yourusername/myenv). You can name it anything (e.g., 4dtools), unlike my specific vomaha.
+This creates a folder named myenv in your home directory (/Users/yourusername/myenv). You can name it anything (e.g., PyTools)
 Activate the Virtual Environment:
 
 Run:
@@ -135,9 +135,65 @@ Paste the following code:
 
         mach_o.uuid.uuid = list(new_uuid.bytes)
 
-    binaries.write(args.path)
+        binaries.write(args.path)
 
 
+Save and exit: Press Ctrl+O, Enter, then Ctrl+X.
+
+Make it Executable (Optional):
+Run:
+
+    chmod +x setuuid.py
+
+
+# Step 6: Locate Your 4D Client Executable
+
+The script needs the path to your 4D Client application’s executable.
+
+Find the Executable:
+
+Open Finder, locate your 4D Client .app bundle (e.g., My4DClient.app).
+
+Right-click > Show Package Contents, navigate to Contents/MacOS/.
+
+Note the full path (e.g., /Users/yourusername/Projects/My4DClient.app/Contents/MacOS/My4DClient).
+Your project folder could be named anything (e.g., Application, 4D Merged client application, standalone ).
+
+Ensure Write Permissions:
+If the file is read-only, copy it to a writable location:
+
+    cp "/path/to/your/app/Contents/MacOS/My4DClient" ~/My4DClient
+
+# Run the Script:
+Replace the path with your executable’s location:
+
+    python setuuid.py "/Users/yourusername/Projects/My4DClient.app/Contents/MacOS/My4DClient"
+
+or:
+
+
+    ./setuuid.py "/Users/yourusername/Projects/My4DClient.app/Contents/MacOS/My4DClient"
+
+Expected Output:
+You’ll see something like:
+
+    Architecture 0 (X86_64) : old UUID = old-uuid-here new UUID = new-uuid-here
+    Architecture 1 (ARM64) : old UUID = old-uuid-here new UUID = new-uuid-here
+
+This confirms the UUID was updated for each architecture in your universal binary.
+
+# Troubleshooting
+
+* “command not found: brew”: Homebrew isn’t in your PATH. Run eval "$(/opt/homebrew/bin/brew shellenv)" and add it to ~/.zshrc.
+* “No module named lief”: Ensure the virtual environment is active and lief is installed.
+* “Permission denied”: Copy the executable to a writable folder (e.g., ~/) or use chmod u+w on the file.
+* “Not a valid Mach-O file”: Double-check the path points to the executable inside the .app bundle.
+
+# Support
+If you encounter issues, contact me with:
+
+* The exact error message.
+* The output of python3 --version and brew --version.
 
 
 
