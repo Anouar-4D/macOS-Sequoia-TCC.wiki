@@ -14,26 +14,29 @@ Homebrew is a package manager for macOS that simplifies installing software like
 Launch the Terminal app.
 ### Check for Homebrew:
 Run:
-brew --version
+    brew --version
 
 If you see a version (e.g., Homebrew 4.4.23), skip to Step 2 If not, proceed.
 ### Install Homebrew:
 Run:
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 Follow the prompts (press RETURN when asked, enter your password if requested).
 After installation, Homebrew will suggest commands to add it to your PATH. Run them:
 
-echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zshrc
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zshrc
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
+    eval "$(/opt/homebrew/bin/brew shellenv)"
 
 Note: If you use a different shell (e.g., Bash), replace .zshrc with .bash_profile.
 
 ### Update Homebrew:
 Ensure Homebrew is up-to-date:
 
-Run: brew update
+Run: 
+    brew update
 
 # Step 2: Install Python
 
@@ -41,7 +44,7 @@ We’ll use Homebrew to install the latest stable Python version, ensuring compa
 ### Check for Python:
 Run:
 
-/opt/homebrew/bin/python3 --version
+    /opt/homebrew/bin/python3 --version
 
 If it shows a version (e.g., Python 3.13.2), skip to next Step . If not, proceed.
 
@@ -49,13 +52,13 @@ If it shows a version (e.g., Python 3.13.2), skip to next Step . If not, proceed
 
 Run:
 
-brew install python
+    brew install python
 
 This installs Python 3 (e.g., 3.13.2 as of March 2025) to /opt/homebrew/bin/python3.
 ### Verify Python:
 Run:
 
-/opt/homebrew/bin/python3 --version
+    /opt/homebrew/bin/python3 --version
 
 Confirm it’s installed (e.g., Python 3.13.2)
 
@@ -67,20 +70,79 @@ To avoid conflicts with other Python projects, we’ll create a virtual environm
 
 Choose a directory for your virtual environment (e.g., ~/myenv). Run:
 
-/opt/homebrew/bin/python3 -m venv ~/myenv
+    /opt/homebrew/bin/python3 -m venv ~/myenv
 
 This creates a folder named myenv in your home directory (/Users/yourusername/myenv). You can name it anything (e.g., 4dtools), unlike my specific vomaha.
 Activate the Virtual Environment:
+
 Run:
-bash
 
-Collapse
+    source ~/myenv/bin/activate
 
-Wrap
-
-Copy
-source ~/myenv/bin/activate
 Your Terminal prompt should change (e.g., (myenv) %), indicating the virtual environment is active.
+
+
+# Step 4: Install the lief Library
+
+The script requires the lief library to modify Mach-O files.
+
+Install lief:
+With the virtual environment active, run:
+
+    pip install lief
+
+
+# Step 5: Save and Prepare the Script
+
+You’ll need the setuuid.py script file.
+
+### Create the Script:
+
+Open Terminal and create the file:
+
+    nano setuuid.py
+
+
+Paste the following code:
+
+    import argparse
+    import lief
+    import uuid
+
+
+    parser = argparse.ArgumentParser(
+        description="Regenerate the uuid of mach-o executables."
+    )
+
+    parser.add_argument(
+       "path",  
+       type=str,     
+       help="Path to the executable file to process"
+    )
+
+    args = parser.parse_args()
+
+    binaries = lief.MachO.parse(args.path)
+    
+    new_uuid = uuid.uuid4()
+
+    for idx, mach_o in enumerate(binaries):
+        arch = mach_o.header.cpu_type.name
+
+        old_uuid = uuid.UUID(bytes=bytes(mach_o.uuid.uuid))
+       
+        print(f"Architecture {idx} ({arch}) : old UUID = {old_uuid} new UUID = {new_uuid}")
+
+        mach_o.uuid.uuid = list(new_uuid.bytes)
+
+    binaries.write(args.path)
+
+
+
+
+
+
+
 
 
 
