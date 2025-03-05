@@ -94,56 +94,10 @@ With the virtual environment active, run:
 
 # Step 5: Save and Prepare the Script
 
-You’ll need the setuuid.py script file.
+Obtain the Python script from the following github repository link: https://github.com/Anouar-4D/macOS-Sequoia-TCC/blob/main/setuuid.py. 
 
-### Create the Script:
+Copy the full script content in a code editor and saved it .
 
-Open Terminal and create the file:
-
-    nano setuuid.py
-
-
-Paste the following code:
-
-    import argparse
-    import lief
-    import uuid
-
-
-    parser = argparse.ArgumentParser(
-        description="Regenerate the uuid of mach-o executables."
-    )
-
-    parser.add_argument(
-       "path",  
-       type=str,     
-       help="Path to the executable file to process"
-    )
-
-    args = parser.parse_args()
-
-    binaries = lief.MachO.parse(args.path)
-    
-    new_uuid = uuid.uuid4()
-
-    for idx, mach_o in enumerate(binaries):
-        arch = mach_o.header.cpu_type.name
-
-        old_uuid = uuid.UUID(bytes=bytes(mach_o.uuid.uuid))
-       
-        print(f"Architecture {idx} ({arch}) : old UUID = {old_uuid} new UUID = {new_uuid}")
-
-        mach_o.uuid.uuid = list(new_uuid.bytes)
-
-        binaries.write(args.path)
-
-
-Save and exit: Press Ctrl+O, Enter, then Ctrl+X.
-
-Make it Executable (Optional):
-Run:
-
-    chmod +x setuuid.py
 
 
 # Step 6: Locate Your 4D Client Executable
