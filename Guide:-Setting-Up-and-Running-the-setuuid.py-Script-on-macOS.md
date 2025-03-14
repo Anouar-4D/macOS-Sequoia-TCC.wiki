@@ -14,6 +14,7 @@ Homebrew is a package manager for macOS that simplifies installing software like
 Launch the Terminal app.
 ### Check for Homebrew:
 Run:
+
     brew --version
 
 If you see a version (e.g., Homebrew 4.4.23), skip to Step 2 If not, proceed.
