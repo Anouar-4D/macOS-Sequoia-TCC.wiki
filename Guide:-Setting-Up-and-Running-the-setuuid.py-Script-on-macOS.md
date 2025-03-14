@@ -37,6 +37,7 @@ Note: If you use a different shell (e.g., Bash), replace .zshrc with .bash_profi
 Ensure Homebrew is up-to-date:
 
 Run: 
+
     brew update
 
 # Step 2: Install Python
