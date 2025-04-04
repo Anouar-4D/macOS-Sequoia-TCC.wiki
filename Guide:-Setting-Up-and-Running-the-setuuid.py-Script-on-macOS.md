@@ -137,7 +137,10 @@ You’ll see something like:
     Architecture 1 (ARM64) : old UUID = old-uuid-here new UUID = new-uuid-here
 
 This confirms the UUID was updated for each architecture in your universal binary.
-if the UUID of  merged 4D client/standlone app was changed after build you should re-codesign the built app afterwards .
+if the UUID of  merged 4D client/standlone app was changed after build you should re-codesign the built app afterwards . 
+Now, when signing your 4D application(s), use the verbose mode option to get a detailed view of the signing process and quickly detect any problems. Although the --deep flag is convenient for recursively signing your entire application bundle, it can sometimes mask problems within nested components.  In such cases, it may be necessary to explicitly sign certain binaries, libraries or embedded plugins to ensure that they meet macOS security requirements. Please check the following link: [https://kb.4d.com/assetid=79663](https://kb.4d.com/assetid=79663)
+
+
 
 # Troubleshooting
 
